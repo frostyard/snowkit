@@ -12,9 +12,8 @@ GOFILES := $(shell find . -type f -name '*.go' -not -path "./vendor/*")
 # --short`, which prints the bare "MAJOR.MINOR.PATCH".
 GOLANGCI_LINT_VERSION := $(strip $(shell sed -n 's/^golangci-lint = "\(.*\)"/\1/p' mise.toml))
 # The Go release this module is built with, from go.mod's go line — the only
-# Go pin (mise reads the same line). golangci-lint must be built with a Go at
-# least this new, or its embedded gofmt and typechecker disagree with the
-# toolchain.
+# Go pin (mise reads the same line). lint-version-check compares only its
+# language version (major.minor) to the compiler embedded in golangci-lint.
 GO_VERSION := $(strip $(shell sed -n 's/^go \(.*\)/\1/p' go.mod))
 # The major version of the Node on PATH (mise.toml pins it), checked by
 # make verify-template. ADR-0003 keeps the template gate free of any package
@@ -38,18 +37,30 @@ lint:
 		exit 1; \
 	fi
 
-## lint-version-check: Fail unless the installed golangci-lint is the mise.toml pin and was built with a Go no older than go.mod's go line
+## lint-version-check: Require the exact golangci-lint pin and at least go.mod's Go major.minor in its build metadata
 lint-version-check:
-	@test -n "$(GOLANGCI_LINT_VERSION)" || { echo "mise.toml pins no golangci-lint"; exit 1; }
-	@installed="$$(golangci-lint version --short 2>/dev/null)" || { \
-		echo "golangci-lint $(GOLANGCI_LINT_VERSION) is required (not installed; run: mise install)"; exit 1; }; \
-	if [ "$$installed" != "$(GOLANGCI_LINT_VERSION)" ]; then \
-		echo "expected golangci-lint $(GOLANGCI_LINT_VERSION), found $$installed (run: mise install)"; \
+	@release_re='^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$$'; \
+	is_release() { \
+		printf '%s\n' "$$1" | LC_ALL=C awk -v re="$$release_re" \
+			'$$0 ~ re { matched++ } END { exit !(NR == 1 && matched == 1) }'; \
+	}; \
+	go_pin="$(GO_VERSION)"; lint_pin="$(GOLANGCI_LINT_VERSION)"; \
+	is_release "$$go_pin" || { echo "go.mod has no exact Go release pin"; exit 1; }; \
+	is_release "$$lint_pin" || { echo "mise.toml has no exact golangci-lint release pin"; exit 1; }; \
+	binary="$$(command -v golangci-lint)" && installed="$$("$$binary" version --short 2>/dev/null)" || { \
+		echo "cannot verify golangci-lint $$lint_pin (run: mise install)"; exit 1; }; \
+	if [ "$$installed" != "$$lint_pin" ]; then \
+		echo "expected golangci-lint $$lint_pin, found $$installed (run: mise install)"; \
 		exit 1; \
 	fi; \
-	built="$$(golangci-lint version 2>/dev/null | sed -n 's/.*built with go\([0-9.]*\).*/\1/p')"; \
-	if [ -n "$$built" ] && [ "$$(printf '%s\n%s\n' "$(GO_VERSION)" "$$built" | sort -V | head -1)" != "$(GO_VERSION)" ]; then \
-		echo "golangci-lint $(GOLANGCI_LINT_VERSION) was built with go$$built, older than go.mod's go$(GO_VERSION): bump golangci-lint first"; \
+	metadata="$$(GOTOOLCHAIN=local $(GO) version "$$binary" 2>/dev/null)" || metadata=; \
+	built="$${metadata#"$$binary: go"}"; \
+	if [ "$$built" = "$$metadata" ] || ! is_release "$$built"; then \
+		echo "cannot verify embedded Go release for golangci-lint $$lint_pin (run: mise install)"; \
+		exit 1; \
+	fi; \
+	if ! printf '%s\n%s\n' "$${go_pin%.*}" "$${built%.*}" | LC_ALL=C sort -V -C; then \
+		echo "golangci-lint $$lint_pin was built with go$$built, below go.mod's Go $${go_pin%.*} language floor: bump golangci-lint first"; \
 		exit 1; \
 	fi
 

@@ -254,7 +254,8 @@ The gate is the Makefile triad ([ADR-0003](../adr/0003-verify-gate-risk-paths-an
 
 - `make verify`: credential-free and non-mutating. `go mod tidy -diff`,
   `go vet ./...`, a `gofmt -l` check, the pinned `golangci-lint` (exact
-  `mise.toml` version, built with a Go no older than `go.mod`'s), the template
+  `mise.toml` version, with a verified embedded Go release on at least
+  `go.mod`'s `major.minor` language line), the template
   gate (`node scripts/check-template.mjs` and `node --test test/*.test.mjs`),
   then `go test -count=1 ./...`.
 - `make check`: the developer gate. `gofmt -w`, the static checks of `verify`,
@@ -262,6 +263,15 @@ The gate is the Makefile triad ([ADR-0003](../adr/0003-verify-gate-risk-paths-an
 - `make ci`: `verify`, then with `BASE` set the records check of
   `.memory/corrections/` (`scripts/check-corrections.mjs --base`), then
   `go test -race -short ./...`.
+
+[ADR-0004](../adr/0004-compare-linter-compiler-language-versions.md) defines
+`make lint-version-check`, shared by Lint and Verify. It reads the embedded
+compiler version from the linter binary's Go build information and rejects
+unverifiable or malformed metadata. Only this compatibility check ignores
+patch differences; `go.mod` still pins the full toolchain for builds and
+security scans, and mise verifies the pinned tools against `mise.lock`.
+`test/lint-version-check.test.mjs` exercises the actual target with fixture
+pins and version output.
 
 The Go tests are `internal/workflowpin/workflowpin_test.go`, `gtk/mainthread_test.go`
 and `gobj/register_test.go`.

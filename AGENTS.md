@@ -38,7 +38,11 @@ make bump         # owner only: tag the next version with svu and push the tag
 
 `mise install` provisions the pinned `golangci-lint` and `node`
 ([mise.toml](mise.toml), checksums in [mise.lock](mise.lock)). The gate needs
-Node.js 22 or later for the template gate.
+Node.js 22 or later for the template gate. Lint requires the exact
+`mise.toml` linter release and verifiable Go build metadata with a compiler
+at or above `go.mod`'s numeric `major.minor` language floor. This check does
+not change the exact Go patch required for builds and scans
+([ADR-0004](docs/adr/0004-compare-linter-compiler-language-versions.md)).
 
 ## Code conventions (live — the code exists)
 
