@@ -40,6 +40,12 @@ never concurrently for the same object. History:
 [#12](https://github.com/frostyard/snowkit/issues/12) (the cleanup that never
 ran) are both fixed.
 
+## Develop
+
+Run `mise install` and `make verify`. The [lint gate](docs/design/overview.md#build-test-and-release)
+requires the exact linter release and a compatible embedded Go language
+version; `go.mod` still pins the full Go release for builds and security scans.
+
 ## License
 
 [MIT](LICENSE)

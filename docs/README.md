@@ -19,6 +19,7 @@ The exported Go API is documented on
 - [0001 — Record architecture decisions](adr/0001-record-architecture-decisions.md)
 - [0002 — Agent-portable instruction surface](adr/0002-agent-portable-instruction-surface.md)
 - [0003 — Verify gate, risk paths and corrections](adr/0003-verify-gate-risk-paths-and-corrections.md)
+- [0004 — Compare linter compiler language versions](adr/0004-compare-linter-compiler-language-versions.md)
 - [Org-wide decisions (frostyard/core ADRs)](org-adrs.md)
 
 ### Design
