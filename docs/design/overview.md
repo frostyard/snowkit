@@ -29,7 +29,7 @@ snowkit/
 ├── toast/notifier.go           Notifier interface (no imports)
 ├── internal/workflowpin/       workflowpin_test.go: the action-pinning test (ADR-0021)
 ├── gtk/, gobj/                 mainthread_test.go, register_test.go: the GLib tests (need libglib and libgobject on the host)
-├── go.mod                      module github.com/frostyard/snowkit, go 1.24.6
+├── go.mod                      module github.com/frostyard/snowkit, go 1.27.5
 ├── Makefile                    verify / check / ci gate, lint, test, bump
 ├── mise.toml, mise.lock        golangci-lint and node pins
 ├── scripts/, test/             template gate (check-template.mjs) and its Node tests
@@ -302,16 +302,13 @@ checkout sets `persist-credentials: false`, and each action is SHA-pinned
 | Verify | `make ci BASE=<PR or merge-group base SHA>`, with golangci-lint and Node from mise; full clone for the corrections check |
 | Vulnerability Check | `govulncheck ./...` (v1.6.0, installed with `go install`) |
 
-Every job reads Go from `go.mod` (`go-version-file: go.mod`), now 1.24.6: the
-lowest Go 1.24 patch that fixes GO-2025-3956 (`os/exec`) and GO-2025-3750
-(`os`), which govulncheck reported as reachable at 1.24.2. `setup-go` sets
-`GOTOOLCHAIN=local`. govulncheck v1.6.0 needs Go 1.25 to build, so its install
-step sets `GOTOOLCHAIN=go1.25.14` for that build: `auto` picks the newest
-release, which once was listed before the checksum database had it
+Every job reads Go from `go.mod` (`go-version-file: go.mod`), currently
+1.27.5. This is also the minimum Go version for library consumers. `setup-go`
+sets `GOTOOLCHAIN=local`; the scanner install step explicitly uses `local`
+too, so both the build and the scan use the Go version selected from `go.mod`.
+A floating toolchain can pick a release before its checksum is published
 (frostyard/snowkit#20). The `internal/workflowpin` test fails on any
-GOTOOLCHAIN setting that is not an exact release or `local`. The scan step
-keeps `GOTOOLCHAIN=local`, so it checks the standard library of the `go.mod`
-version.
+GOTOOLCHAIN setting that is not an exact release or `local`.
 
 `.github/workflows/risk-paths.yml` is the caller of frostyard/core's PR triage
 workflow (`pr-triage.yml`, pinned by SHA) on `pull_request_target`. It adds 1

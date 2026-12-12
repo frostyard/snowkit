@@ -3,6 +3,9 @@
 Go utilities for GTK4 and GNOME applications built with
 [puregotk](https://codeberg.org/puregotk/puregotk).
 
+Snowkit requires Go 1.27.5 or newer. If you use it as a dependency, your
+module's `go` directive must be at least 1.27.5.
+
 ```sh
 go get github.com/frostyard/snowkit
 ```
