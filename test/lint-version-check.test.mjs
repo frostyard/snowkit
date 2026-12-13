@@ -10,7 +10,7 @@ const makefile = fileURLToPath(new URL("../Makefile", import.meta.url));
 const unverifiable = /cannot verify embedded Go release/;
 
 for (const [name, options, error] of [
-  ["accepts the current Snowkit pairing", { go: "1.24.6", pin: "2.15.0", built: "go1.27.0" }],
+  ["accepts the current Snowkit pairing", { go: "1.24.6", pin: "2.16.0", built: "go1.27.4" }],
   ["accepts Go 1.27.4 in linter 2.16.0 against the Go 1.27.5 floor", {}],
   ["sorts minor versions numerically", { go: "1.9.9", built: "go1.10.0" }],
   ["accepts a newer major with a lower minor", { go: "1.99.9", built: "go2.0.0" }],
