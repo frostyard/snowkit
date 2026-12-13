@@ -3,9 +3,8 @@
 A Go library (`github.com/frostyard/snowkit`) for GTK4 and GNOME applications
 built on [puregotk](https://codeberg.org/puregotk/puregotk): main-thread
 scheduling (`gtk`), GObject subtype registration (`gobj`) and a toast
-notification contract (`toast`). Its consumer in the fleet is
-frostyard/chairlift. Start at [docs/README.md](docs/README.md); the
-architecture is in [docs/design/overview.md](docs/design/overview.md).
+notification contract (`toast`). Start at [docs/README.md](docs/README.md).
+See [the design overview](docs/design/overview.md) for the architecture.
 
 This file (`AGENTS.md`) is the CANONICAL agent instructions — `CLAUDE.md`,
 `GEMINI.md`, `.cursorrules`, and `.github/copilot-instructions.md` are symlinks

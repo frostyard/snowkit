@@ -15,8 +15,7 @@ snowkit is a Go utility library for GTK4 and GNOME applications built with
 problems in puregotk applications: running work on GTK's main thread from
 goroutines, registering custom GObject subtypes with a safe Go/C lifecycle, and
 a toast notification contract that business logic can use without UI imports.
-The module path is `github.com/frostyard/snowkit`; frostyard/chairlift imports
-`gobj` and `gtk`.
+The module path is `github.com/frostyard/snowkit`.
 
 ## Architecture
 
