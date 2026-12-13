@@ -150,11 +150,12 @@ What does not belong here: application code (windows, pages, a toast
 implementation), secrets, and generated files such as `coverage.out` and
 `coverage.html`.
 
-Releases and dependencies:
+## Releases and dependencies
 
-- **Tag format:** `v0.x.y` (the first tag is `v0.1.0`). There is no release
-  workflow: a tag is the release, and consumers get it through the Go module
-  proxy.
+- **Tag format.** `v0.x.y`, starting at `v0.1.0`.
+- **How a release starts.** The maintainer runs `make bump`, which uses
+  `svu next` and pushes the tag. The Go module proxy serves the tagged
+  module. There is no release workflow or GitHub release.
 - **Version rule:** `svu next`, configured by [.svu.yml](.svu.yml): `v0: true`
   keeps the version below v1.0.0, and `always: true` makes a patch bump when
   no commit since the last tag asks for a bump.
@@ -163,8 +164,13 @@ Releases and dependencies:
 - **Dependencies:** `codeberg.org/puregotk/puregotk` (direct) and
   `codeberg.org/puregotk/purego` (indirect). Dependabot updates `gomod` and
   `github-actions` monthly (core ADR-0089).
-- **Who uses this module:** frostyard/chairlift (`gobj` and `gtk`). An exported
-  API change needs a matching chairlift change.
+- **Internal dependencies.** `go.mod` requires no Frostyard or bketelsen
+  module. `.github/workflows/risk-paths.yml` pins core's reusable PR triage
+  workflow by SHA. `scripts/check-template.mjs` checks the hashes of the
+  two core copies, `scripts/lib/risk-paths.mjs` and
+  `scripts/check-corrections.mjs`.
+- **Who uses this repository:** not stated. ChairLift's current `go.mod`
+  no longer requires snowkit.
 
 ## Documentation rules (enforced)
 
