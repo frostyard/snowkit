@@ -108,9 +108,8 @@ not change the exact Go patch required for builds and scans
 - **Go comes from `go.mod` only.** CI reads the `go` line (`go-version-file:
   go.mod`) and runs `govulncheck` v1.6.0. When govulncheck reports a reachable
   standard-library vulnerability, raise the `go` line to the lowest patch that
-  fixes it. The govulncheck install step builds with the exact toolchain
-  go1.25.14 because govulncheck v1.6.0 needs Go 1.25 and a floating toolchain
-  can resolve to a release whose checksum is not yet published (#20).
+  fixes it. The govulncheck install and scan use the Go release from
+  `go.mod` (1.27.5) with `GOTOOLCHAIN=local`.
   `internal/workflowpin` fails on a GOTOOLCHAIN setting that is not an exact
   release or `local`.
 - Run `make verify` before you call any change done. CI job `Verify` runs
