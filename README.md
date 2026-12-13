@@ -42,7 +42,8 @@ ran) are both fixed.
 
 ## Develop
 
-Run `mise install` and `make verify`. The [lint gate](docs/design/overview.md#build-test-and-release)
+Consumers need Go 1.27.5 or later. To develop Snowkit, run `mise install` and
+`make verify`. The [lint gate](docs/design/overview.md#build-test-and-release)
 requires the exact linter release and a compatible embedded Go language
 version; `go.mod` still pins the full Go release for builds and security scans.
 
