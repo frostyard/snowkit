@@ -309,10 +309,10 @@ checkout sets `persist-credentials: false`, and each action is SHA-pinned
 | Unit Tests | `make test` |
 | Race Detection | `make test-race` |
 | Verify | `make ci BASE=<PR or merge-group base SHA>`, with golangci-lint and Node from mise; full clone for the corrections check |
-| Vulnerability Check | `govulncheck ./...` (v1.6.0, installed with `go install`) |
+| Vulnerability Check | `govulncheck ./...` (v1.11.0, installed with `go install`) |
 
 Every job reads Go 1.27.5 from `go.mod` (`go-version-file: go.mod`). The
-vulnerability job uses `GOTOOLCHAIN=local` to build govulncheck v1.6.0 and
+vulnerability job uses `GOTOOLCHAIN=local` to build govulncheck v1.11.0 and
 scan the standard library of that same Go release. The `internal/workflowpin`
 test fails on any GOTOOLCHAIN setting that is not an exact release or `local`.
 

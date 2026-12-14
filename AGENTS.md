@@ -105,7 +105,7 @@ not change the exact Go patch required for builds and scans
   `gobj` tests need only `libglib-2.0.so.0` and `libgobject-2.0.so.0` on the
   host (see the puregotk rule); `internal/workflowpin` needs nothing.
 - **Go comes from `go.mod` only.** CI reads the `go` line (`go-version-file:
-  go.mod`) and runs `govulncheck` v1.6.0. When govulncheck reports a reachable
+  go.mod`) and runs `govulncheck` v1.11.0. When govulncheck reports a reachable
   standard-library vulnerability, raise the `go` line to the lowest patch that
   fixes it. The govulncheck install and scan use the Go release from
   `go.mod` (1.27.5) with `GOTOOLCHAIN=local`.
